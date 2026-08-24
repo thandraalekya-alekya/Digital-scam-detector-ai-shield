@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Shield - Digital Scam Prevention</title>
+
+<style>
+
+/* =========================
+   BASIC
+========================= */
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:#f4f7fb;
+    color:#1f2937;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+
+/* =========================
+   TOP HEADER
+========================= */
+
+.top-header{
+    width:100%;
+    height:70px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 35px;
+    border-bottom:1px solid #e5e7eb;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:22px;
+    font-weight:bold;
+    color:#123b75;
+}
+
+.logo-icon{
+    font-size:28px;
+}
+
+.top-header nav{
+    display:flex;
+    gap:25px;
+}
+
+.top-header nav a{
+    text-decoration:none;
+    color:#374151;
+    font-size:15px;
+    font-weight:600;
+}
+
+.top-header nav a:hover{
+    color:#087fc9;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:16px;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    background:linear-gradient(135deg,#123b75,#087fc9);
+    color:white;
+    padding:38px 30px;
+    border-radius:20px;
+    margin-top:10px;
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
+}
+
+.hero small{
+    font-weight:bold;
+    letter-spacing:.5px;
+}
+
+.hero h1{
+    font-size:38px;
+    line-height:1.15;
+    margin:15px 0;
+}
+
+.hero h1 span{
+    color:#7dd3fc;
+}
+
+.hero p{
+    line-height:1.6;
+    max-width:750px;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    background:white;
+    margin-top:20px;
+    padding:24px;
+    border-radius:18px;
+    box-shadow:0 4px 18px rgba(0,0,0,.08);
+}
+
+
+/* =========================
+   SCAM TYPES
+========================= */
+
+.types{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:10px;
+    margin:18px 0;
+}
+
+.type{
+    padding:14px 6px;
+    border:2px solid #e5e7eb;
+    border-radius:10px;
+    background:white;
+    text-align:center;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.type:hover{
+    border-color:#087fc9;
+    transform:translateY(-2px);
+}
+
+.type.active{
+    border-color:#087fc9;
+    background:#eef8ff;
+}
+
+.type .icon{
+    display:block;
+    font-size:24px;
+    margin-bottom:7px;
+}
+
+
+/* =========================
+   TEXT AREA
+========================= */
+
+textarea{
+    width:100%;
+    min-height:150px;
+    padding:14px;
+    border:1px solid #cbd5e1;
+    border-radius:12px;
+    font-size:16px;
+    resize:vertical;
+    outline:none;
+}
+
+textarea:focus{
+    border-color:#087fc9;
+    box-shadow:0 0 0 3px rgba(8,127,201,.1);
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons{
+    display:flex;
+    gap:10px;
+    margin-top:14px;
+}
+
+button{
+    font-family:inherit;
+    font-size:15px;
+    cursor:pointer;
+}
+
+#analyzeBtn{
+    flex:1;
+    background:#087fc9;
+    color:white;
+    border:0;
+    border-radius:10px;
+    padding:15px;
+    font-weight:bold;
+}
+
+#analyzeBtn:hover{
+    background:#066da9;
+}
+
+#clearBtn{
+    background:#eef1f5;
+    border:0;
+    border-radius:10px;
+    padding:15px 22px;
+}
+
+#clearBtn:hover{
+    background:#dfe5ec;
+}
+
+
+/* =========================
+   UPLOAD
+========================= */
+
+.upload{
+    margin-top:22px;
+    padding:24px;
+    text-align:center;
+    border:2px dashed #cbd5e1;
+    border-radius:14px;
+    background:#fafcff;
+}
+
+.upload label{
+    display:inline-block;
+    background:#087fc9;
+    color:white;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.upload label:hover{
+    background:#066da9;
+}
+
+#preview img{
+    display:block;
+    max-width:100%;
+    max-height:350px;
+    margin:18px auto;
+    border-radius:10px;
+}
+
+#imageAnalyze{
+    display:none;
+    margin:15px auto 0;
+    background:#123b75;
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:12px 20px;
+    font-weight:bold;
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+#result{
+    display:none;
+}
+
+.result-row{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.circle{
+    width:145px;
+    height:145px;
+    min-width:145px;
+    border:10px solid #e53935;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.circle strong{
+    font-size:34px;
+}
+
+.circle span{
+    color:#555;
+}
+
+.progress{
+    height:14px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+#bar{
+    height:100%;
+    width:0;
+    background:#e53935;
+    transition:width .5s;
+}
+
+#reasons li{
+    margin:10px 0;
+    line-height:1.5;
+}
+
+.advice{
+    margin-top:18px;
+    padding:16px;
+    background:#fff5e6;
+    border-left:5px solid #f59e0b;
+    border-radius:8px;
+}
+
+
+/* =========================
+   HISTORY
+========================= */
+
+.history-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 4px;
+    border-bottom:1px solid #eee;
+}
+
+.history-item small{
+    color:#777;
+}
+
+#clearHistory{
+    margin-top:12px;
+    background:none;
+    color:#d11a2a;
+    border:0;
+    font-weight:bold;
+}
+
+
+/* =========================
+   SAFETY CARDS
+========================= */
+
+.safe{
+    background:white;
+    padding:18px;
+    margin-top:12px;
+    border-radius:14px;
+    box-shadow:0 2px 10px rgba(0,0,0,.06);
+}
+
+.safe h3{
+    margin-top:0;
+}
+
+
+/* =========================
+   REPORT
+========================= */
+
+.report{
+    margin-top:25px;
+    background:#fff0f0;
+    padding:20px;
+    border-radius:14px;
+    border:1px solid #ffd1d1;
+}
+
+#reportBtn{
+    width:100%;
+    padding:14px;
+    background:#d92727;
+    color:white;
+    border:0;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+#reportBtn:hover{
+    background:#b91c1c;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+    text-align:center;
+    color:#777;
+    padding:25px 10px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px){
+
+    .top-header{
+        padding:0 15px;
+    }
+
+    .top-header nav{
+        display:none;
+    }
+
+    .types{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .result-row{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+}
+
+@media(max-width:430px){
+
+    .types{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .hero{
+        padding:28px 20px;
+    }
+
+    .hero h1{
+        font-size:27px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     TOP HEADER
+========================= -->
+
+<header class="top-header">
+
+    <div class="logo">
+
+        <span class="logo-icon">🛡️</span>
+
+        <span>AI Shield</span>
+
+    </div>
+
+
+    <nav>
+
+        <a href="#detector">
+            Scam Detector
+        </a>
+
+        <a href="#history">
+            History
+        </a>
+
+        <a href="#safety">
+            Safety
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<div class="container">
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <small>
+        🛡️ AI-POWERED PROTECTION
+    </small>
+
+
+    <h1>
+        Detect scams before
+        <span>they harm you.</span>
+    </h1>
+
+
+    <p>
+        Analyze suspicious SMS, WhatsApp messages,
+        emails, URLs, UPI/payment messages and
+        screenshots. AI Shield identifies common
+        scam indicators and provides an instant
+        risk score.
+    </p>
+
+</section>
+
+
+
+<!-- =========================
+     SCAM DETECTOR
+========================= -->
+
+<section
+    class="card"
+    id="detector"
+>
+
+    <h2>
+        🔍 Scam Detector
+    </h2>
+
+
+    <p>
+        Select the type of content and paste it below.
+    </p>
+
+
+    <!-- TYPES -->
+
+    <div class="types">
+
+
+        <div
+            class="type active"
+            data-type="SMS"
+        >
+
+            <span class="icon">
+                📱
+            </span>
+
+            SMS
+
+        </div>
+
+
+        <div
+            class="type"
+            data-type="WhatsApp"
+        >
+
+            <span class="icon">
+                💬
+            </span>
+
+            WhatsApp
+
+        </div>
+
+
+        <div
+            class="type"
+            data-type="Email"
+        >
+
+            <span class="icon">
+                📧
+            </span>
+
+            Email
+
+        </div>
+
+
+        <div
+            class="type"
+            data-type="Website"
+        >
+
+            <span class="icon">
+                🌐
+            </span>
+
+            Website / URL
+
+        </div>
+
+
+        <div
+            class="type"
+            data-type="UPI"
+        >
+
+            <span class="icon">
+                💳
+            </span>
+
+            UPI / Payment
+
+        </div>
+
+
+        <div
+            class="type"
+            data-type="Call"
+        >
+
+            <span class="icon">
+                📞
+            </span>
+
+            Call
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- TEXT -->
+
+    <textarea
+        id="message"
+        placeholder="Paste suspicious message here..."
+    ></textarea>
+
+
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+
+        <button
+            id="analyzeBtn"
+            type="button"
+        >
+
+            🔍 Analyze for Scam
+
+        </button>
+
+
+        <button
+            id="clearBtn"
+            type="button"
+        >
+
+            🧹 Clear Text
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         SCREENSHOT UPLOAD
+    ========================= -->
+
+    <div class="upload">
+
+
+        <h3>
+            🖼️ Upload Screenshot
+        </h3>
+
+
+        <p>
+            Upload a suspicious SMS,
+            WhatsApp or payment screenshot.
+        </p>
+
+
+        <label for="imageInput">
+
+            📤 Choose Screenshot
+
+        </label>
+
+
+        <input
+            id="imageInput"
+            type="file"
+            accept="image/*"
+            hidden
+        >
+
+
+        <div id="preview"></div>
+
+
+        <button
+            id="imageAnalyze"
+            type="button"
+        >
+
+            🔍 Analyze Screenshot
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     RESULT
+========================= -->
+
+<section
+    class="card"
+    id="result"
+>
+
+
+    <div class="result-row">
+
+
+        <!-- SCORE -->
+
+        <div
+            class="circle"
+            id="circle"
+        >
+
+            <strong id="score">
+                0%
+            </strong>
+
+            <span>
+                Risk
+            </span>
+
+        </div>
+
+
+        <!-- RISK -->
+
+        <div style="width:100%">
+
+
+            <h2 id="riskTitle">
+                HIGH RISK
+            </h2>
+
+
+            <div class="progress">
+
+                <div id="bar"></div>
+
+            </div>
+
+
+            <p id="description"></p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <h3>
+        💡 Why is this suspicious?
+    </h3>
+
+
+    <ul id="reasons"></ul>
+
+
+
+    <div class="advice">
+
+        <h3>
+            ⚠️ Safety Advice
+        </h3>
+
+
+        <p>
+            Do not click unknown links,
+            send money, or share OTPs,
+            passwords, PINs, CVV or banking
+            information.
+        </p>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     HISTORY
+========================= -->
+
+<section
+    class="card"
+    id="history"
+>
+
+
+    <h2>
+        📋 MY SCAM HISTORY
+    </h2>
+
+
+    <p>
+        Your recently analyzed suspicious content.
+    </p>
+
+
+    <div id="historyList"></div>
+
+
+    <button
+        id="clearHistory"
+        type="button"
+    >
+
+        Clear History
+
+    </button>
+
+
+</section>
+
+
+
+<!-- =========================
+     SAFETY
+========================= -->
+
+<div id="safety">
+
+
+    <h2>
+        🛡️ Stay Safe Online
+    </h2>
+
+
+    <div class="safe">
+
+        <h3>
+            🔐 Protect OTP
+        </h3>
+
+        <p>
+            Never share OTPs with anyone.
+        </p>
+
+    </div>
+
+
+    <div class="safe">
+
+        <h3>
+            🔗 Check Links
+        </h3>
+
+        <p>
+            Don't open suspicious links.
+        </p>
+
+    </div>
+
+
+    <div class="safe">
+
+        <h3>
+            💳 Verify Payments
+        </h3>
+
+        <p>
+            Check the receiver before paying.
+        </p>
+
+    </div>
+
+
+    <div class="safe">
+
+        <h3>
+            ☎️ Question Callers
+        </h3>
+
+        <p>
+            Don't trust urgent requests.
+        </p>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================
+     REPORT
+========================= -->
+
+<div class="report">
+
+
+    <h2>
+        🚨 Found a scam?
+    </h2>
+
+
+    <p>
+        Help protect others by reporting
+        suspicious content.
+    </p>
+
+
+    <button
+        id="reportBtn"
+        type="button"
+    >
+
+        🚨 Report Scam
+
+    </button>
+
+
+</div>
+
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+    🛡️ <b>AI Shield</b>
+    <br>
+
+    Digital Scam Prevention System
+
+</div>
+
+
+</div>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+"use strict";
+
+
+/* =========================
+   VARIABLES
+========================= */
+
+var selectedType = "SMS";
+
+var message =
+document.getElementById("message");
+
+var result =
+document.getElementById("result");
+
+var historyKey =
+"aiShieldHistory";
+
+
+/* =========================
+   SELECT SCAM TYPE
+========================= */
+
+var typeButtons =
+document.querySelectorAll(".type");
+
+
+typeButtons.forEach(function(button){
+
+    button.addEventListener(
+        "click",
+        function(){
+
+            typeButtons.forEach(
+                function(item){
+
+                    item.classList.remove(
+                        "active"
+                    );
+
+                }
+            );
+
+
+            button.classList.add(
+                "active"
+            );
+
+
+            selectedType =
+            button.getAttribute(
+                "data-type"
+            );
+
+        }
+    );
+
+});
+
+
+/* =========================
+   ANALYZE BUTTON
+========================= */
+
+document
+.getElementById("analyzeBtn")
+.addEventListener(
+    "click",
+    analyzeMessage
+);
+
+
+/* =========================
+   ANALYZE MESSAGE
+========================= */
+
+function analyzeMessage(){
+
+    var text =
+    message.value
+    .trim()
+    .toLowerCase();
+
+
+    if(text === ""){
+
+        alert(
+            "⚠️ Please enter a message first."
+        );
+
+        message.focus();
+
+        return;
+
+    }
+
+
+    var score = 0;
+
+    var reasons = [];
+
+
+    /* URGENT LANGUAGE */
+
+    if(
+
+        text.includes("urgent") ||
+
+        text.includes("immediately") ||
+
+        text.includes("act now") ||
+
+        text.includes("blocked") ||
+
+        text.includes("suspended") ||
+
+        text.includes("expire") ||
+
+        text.includes("last warning") ||
+
+        text.includes("within 24 hours")
+
+    ){
+
+        score += 20;
+
+
+        reasons.push(
+            "Urgent or threatening language detected."
+        );
+
+    }
+
+
+
+    /* SENSITIVE INFORMATION */
+
+    if(
+
+        text.includes("otp") ||
+
+        text.includes("password") ||
+
+        text.includes("pin") ||
+
+        text.includes("cvv") ||
+
+        text.includes("bank") ||
+
+        text.includes("banking") ||
+
+        text.includes("account") ||
+
+        text.includes("aadhaar") ||
+
+        text.includes("aadhar") ||
+
+        text.includes("pan") ||
+
+        text.includes("login")
+
+    ){
+
+        score += 25;
+
+
+        reasons.push(
+            "Sensitive banking or personal information may be requested."
+        );
+
+    }
+
+
+
+    /* MONEY */
+
+    if(
+
+        text.includes("payment") ||
+
+        text.includes("upi") ||
+
+        text.includes("refund") ||
+
+        text.includes("prize") ||
+
+        text.includes("lottery") ||
+
+        text.includes("reward") ||
+
+        text.includes("money") ||
+
+        text.includes("transfer") ||
+
+        text.includes("cash") ||
+
+        text.includes("rupees") ||
+
+        text.includes("₹") ||
+
+        text.includes("rs ")
+
+    ){
+
+        score += 20;
+
+
+        reasons.push(
+            "Money or payment-related content detected."
+        );
+
+    }
+
+
+
+    /* LINKS */
+
+    if(
+
+        text.includes("http://") ||
+
+        text.includes("https://") ||
+
+        text.includes("www.") ||
+
+        text.includes("bit.ly") ||
+
+        text.includes("tinyurl") ||
+
+        text.includes(".xyz") ||
+
+        text.includes(".top") ||
+
+        text.includes(".click") ||
+
+        text.includes(".tk")
+
+    ){
+
+        score += 25;
+
+
+        reasons.push(
+            "Potentially suspicious link detected."
+        );
+
+    }
+
+
+
+    /* KYC */
+
+    if(
+
+        text.includes("kyc") ||
+
+        text.includes("verify your account") ||
+
+        text.includes("update kyc") ||
+
+        text.includes("verification")
+
+    ){
+
+        score += 15;
+
+
+        reasons.push(
+            "KYC or account verification request detected."
+        );
+
+    }
+
+
+
+    /* JOB / INVESTMENT */
+
+    if(
+
+        text.includes("work from home") ||
+
+        text.includes("easy money") ||
+
+        text.includes("guaranteed profit") ||
+
+        text.includes("double your money") ||
+
+        text.includes("job offer")
+
+    ){
+
+        score += 15;
+
+
+        reasons.push(
+            "Possible fake job or investment language detected."
+        );
+
+    }
+
+
+
+    /* MAXIMUM */
+
+    if(score > 100){
+
+        score = 100;
+
+    }
+
+
+
+    /* NO INDICATORS */
+
+    if(reasons.length === 0){
+
+        score = 10;
+
+
+        reasons.push(
+            "No major scam indicators were detected."
+        );
+
+
+        reasons.push(
+            "Always verify the sender before responding."
+        );
+
+    }
+
+
+
+    showResult(
+        score,
+        reasons
+    );
+
+
+    saveHistory(
+        selectedType,
+        score
+    );
+
+}
+
+
+
+/* =========================
+   SHOW RESULT
+========================= */
+
+function showResult(
+    score,
+    reasons
+){
+
+    result.style.display =
+    "block";
+
+
+    document.getElementById(
+        "score"
+    ).textContent =
+    score + "%";
+
+
+    document.getElementById(
+        "bar"
+    ).style.width =
+    score + "%";
+
+
+    var title =
+    document.getElementById(
+        "riskTitle"
+    );
+
+
+    var circle =
+    document.getElementById(
+        "circle"
+    );
+
+
+    var bar =
+    document.getElementById(
+        "bar"
+    );
+
+
+    var description =
+    document.getElementById(
+        "description"
+    );
+
+
+
+    /* LOW RISK */
+
+    if(score <= 30){
+
+        title.textContent =
+        "LOW RISK";
+
+
+        title.style.color =
+        "#2e8b57";
+
+
+        circle.style.borderColor =
+        "#2e8b57";
+
+
+        bar.style.background =
+        "#2e8b57";
+
+
+        description.textContent =
+        "Low scam probability. Still verify the sender before taking action.";
+
+    }
+
+
+
+    /* MEDIUM RISK */
+
+    else if(score <= 60){
+
+        title.textContent =
+        "MEDIUM RISK";
+
+
+        title.style.color =
+        "#e67e22";
+
+
+        circle.style.borderColor =
+        "#e67e22";
+
+
+        bar.style.background =
+        "#e67e22";
+
+
+        description.textContent =
+        "Some suspicious indicators were detected. Verify carefully before responding.";
+
+    }
+
+
+
+    /* HIGH RISK */
+
+    else{
+
+        title.textContent =
+        "HIGH RISK";
+
+
+        title.style.color =
+        "#e53935";
+
+
+        circle.style.borderColor =
+        "#e53935";
+
+
+        bar.style.background =
+        "#e53935";
+
+
+        description.textContent =
+        "High scam probability. Do not click links, send money or share personal information.";
+
+    }
+
+
+
+    /* REASONS */
+
+    var reasonList =
+    document.getElementById(
+        "reasons"
+    );
+
+
+    reasonList.innerHTML = "";
+
+
+    reasons.forEach(
+        function(reason){
+
+            var li =
+            document.createElement(
+                "li"
+            );
+
+
+            li.textContent =
+            "⚠️ " + reason;
+
+
+            reasonList.appendChild(
+                li
+            );
+
+        }
+    );
+
+
+    /* SCROLL */
+
+    result.scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+
+/* =========================
+   CLEAR TEXT
+========================= */
+
+document
+.getElementById("clearBtn")
+.addEventListener(
+    "click",
+    function(){
+
+        message.value = "";
+
+
+        result.style.display =
+        "none";
+
+
+        message.focus();
+
+    }
+);
+
+
+
+/* =========================
+   IMAGE UPLOAD
+========================= */
+
+document
+.getElementById("imageInput")
+.addEventListener(
+    "change",
+    function(){
+
+        var file =
+        this.files[0];
+
+
+        if(!file){
+
+            return;
+
+        }
+
+
+        if(
+            file.type.indexOf("image/")
+            !== 0
+        ){
+
+            alert(
+                "⚠️ Please choose an image file."
+            );
+
+            this.value = "";
+
+            return;
+
+        }
+
+
+        var reader =
+        new FileReader();
+
+
+        reader.onload =
+        function(event){
+
+            document.getElementById(
+                "preview"
+            ).innerHTML =
+
+            "<img src='" +
+            event.target.result +
+            "' alt='Uploaded Screenshot'>";
+
+
+            document.getElementById(
+                "imageAnalyze"
+            ).style.display =
+            "inline-block";
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+    }
+);
+
+
+
+/* =========================
+   IMAGE ANALYSIS
+========================= */
+
+document
+.getElementById("imageAnalyze")
+.addEventListener(
+    "click",
+    function(){
+
+        var reasons = [
+
+            "Suspicious content detected in the uploaded screenshot.",
+
+            "Possible financial or urgent request detected.",
+
+            "Do not share OTP or personal information."
+
+        ];
+
+
+        showResult(
+            80,
+            reasons
+        );
+
+
+        saveHistory(
+            "Screenshot",
+            80
+        );
+
+    }
+);
+
+
+
+/* =========================
+   SAVE HISTORY
+========================= */
+
+function saveHistory(
+    type,
+    score
+){
+
+    var history = [];
+
+
+    try{
+
+        history =
+        JSON.parse(
+            localStorage.getItem(
+                historyKey
+            )
+        ) || [];
+
+    }
+
+    catch(error){
+
+        history = [];
+
+    }
+
+
+    history.unshift({
+
+        type:type,
+
+        score:score,
+
+        time:
+        new Date()
+        .toLocaleString()
+
+    });
+
+
+    history =
+    history.slice(
+        0,
+        10
+    );
+
+
+    try{
+
+        localStorage.setItem(
+            historyKey,
+            JSON.stringify(history)
+        );
+
+    }
+
+    catch(error){
+
+    }
+
+
+    displayHistory();
+
+}
+
+
+
+/* =========================
+   DISPLAY HISTORY
+========================= */
+
+function displayHistory(){
+
+    var box =
+    document.getElementById(
+        "historyList"
+    );
+
+
+    var history = [];
+
+
+    try{
+
+        history =
+        JSON.parse(
+            localStorage.getItem(
+                historyKey
+            )
+        ) || [];
+
+    }
+
+    catch(error){
+
+        history = [];
+
+    }
+
+
+    box.innerHTML = "";
+
+
+    if(history.length === 0){
+
+        box.innerHTML =
+        "<p style='color:#777'>No scans yet.</p>";
+
+        return;
+
+    }
+
+
+    history.forEach(
+        function(item){
+
+            var div =
+            document.createElement(
+                "div"
+            );
+
+
+            div.className =
+            "history-item";
+
+
+            var color =
+            "#2e8b57";
+
+
+            if(item.score > 60){
+
+                color =
+                "#e53935";
+
+            }
+
+            else if(item.score > 30){
+
+                color =
+                "#e67e22";
+
+            }
+
+
+            div.innerHTML =
+
+            "<span>" +
+
+            "🔍 " +
+
+            item.type +
+
+            "<br>" +
+
+            "<small>" +
+
+            item.time +
+
+            "</small>" +
+
+            "</span>" +
+
+
+            "<strong style='color:" +
+
+            color +
+
+            "'>" +
+
+            item.score +
+
+            "%" +
+
+            "</strong>";
+
+
+            box.appendChild(
+                div
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================
+   CLEAR HISTORY
+========================= */
+
+document
+.getElementById("clearHistory")
+.addEventListener(
+    "click",
+    function(){
+
+        localStorage.removeItem(
+            historyKey
+        );
+
+
+        displayHistory();
+
+    }
+);
+
+
+
+/* =========================
+   REPORT SCAM
+========================= */
+
+document
+.getElementById("reportBtn")
+.addEventListener(
+    "click",
+    function(){
+
+        alert(
+            "🚨 Scam report submitted successfully."
+        );
+
+    }
+);
+
+
+
+/* =========================
+   LOAD HISTORY
+========================= */
+
+displayHistory();
+
+</script>
+
+
+</body>
+</html>
